@@ -1,5 +1,6 @@
 //Classe Usuário
 const prompt = require('prompt-sync')({ sigint: true });
+const {primeiraMaiusc, nomeMaiusc, carregarCatalogoFilmes, carregarCatalogoSeries} = require('./functions');
 const { Conteudo } = require('./Conteudo');
 
 
@@ -35,8 +36,8 @@ class Usuario{
 
             compatbs.push({id: producao.id, compatb: compatbUser});
         });
-        
-        return compatbs;
+        const compatbsOrd = compatbs.toSorted((a,b) => b.compatbUser - a.compatbUser);
+        return compatbsOrd;
     };
 
     alterarGeneros(){
@@ -53,38 +54,38 @@ class Usuario{
                 
                 if (escolhas.includes(valorDigitado)) {
                     console.log('Gênero já adicionado.')
-                    console.log(`Preferências de ${this.nome.charAt(0).toLocaleUpperCase()+this.nome.slice(1)}: ${generosSelect.map(gen => gen.toLocaleLowerCase().charAt(0).toUpperCase() + gen.toLocaleLowerCase().slice(1))}`);
+                    console.log(`Preferências de ${nomeMaiusc(this.nome)}: ${primeiraMaiusc(generosSelect)}`);
                 }else{
                     escolhas.push(valorDigitado);
                     
                     switch (valorDigitado){
                         case "1":
                             generosSelect.push('AÇÃO');
-                            console.log(`Preferências de ${this.nome.charAt(0).toLocaleUpperCase()+this.nome.slice(1)}: ${generosSelect.map(gen => gen.toLocaleLowerCase().charAt(0).toUpperCase() + gen.toLocaleLowerCase().slice(1))}`);
+                            console.log(`Preferências de ${nomeMaiusc(this.nome)}: ${primeiraMaiusc(generosSelect)}`);
                             break;
                         case "2":
                             generosSelect.push('AVENTURA');
-                            console.log(`Preferências de ${this.nome.charAt(0).toLocaleUpperCase()+this.nome.slice(1)}: ${generosSelect.map(gen => gen.toLocaleLowerCase().charAt(0).toUpperCase() + gen.toLocaleLowerCase().slice(1))}`);
+                            console.log(`Preferências de ${nomeMaiusc(this.nome)}: ${primeiraMaiusc(generosSelect)}`);
                             break;
                         case "3":
                             generosSelect.push('COMÉDIA');
-                            console.log(`Preferências de ${this.nome.charAt(0).toLocaleUpperCase()+this.nome.slice(1)}: ${generosSelect.map(gen => gen.toLocaleLowerCase().charAt(0).toUpperCase() + gen.toLocaleLowerCase().slice(1))}`);
+                            console.log(`Preferências de ${nomeMaiusc(this.nome)}: ${primeiraMaiusc(generosSelect)}`);
                             break;
                         case "4":
                             generosSelect.push('DOCUMENTÁRIO');
-                            console.log(`Preferências de ${this.nome.charAt(0).toLocaleUpperCase()+this.nome.slice(1)}: ${generosSelect.map(gen => gen.toLocaleLowerCase().charAt(0).toUpperCase() + gen.toLocaleLowerCase().slice(1))}`);
+                            console.log(`Preferências de ${nomeMaiusc(this.nome)}: ${primeiraMaiusc(generosSelect)}`);
                             break;
                         case "5":
                             generosSelect.push('FICÇÃO/FANTASIA');
-                            console.log(`Preferências de ${this.nome.charAt(0).toLocaleUpperCase()+this.nome.slice(1)}: ${generosSelect.map(gen => gen.toLocaleLowerCase().charAt(0).toUpperCase() + gen.toLocaleLowerCase().slice(1))}`);
+                            console.log(`Preferências de ${nomeMaiusc(this.nome)}: ${primeiraMaiusc(generosSelect)}`);
                             break;
                         case "6":
                             generosSelect.push('SUSPENSE');
-                            console.log(`Preferências de ${this.nome.charAt(0).toLocaleUpperCase()+this.nome.slice(1)}: ${generosSelect.map(gen => gen.toLocaleLowerCase().charAt(0).toUpperCase() + gen.toLocaleLowerCase().slice(1))}`);
+                            console.log(`Preferências de ${nomeMaiusc(this.nome)}: ${primeiraMaiusc(generosSelect)}`);
                             break;
                         case "7":
                             generosSelect.push('TERROR');
-                            console.log(`Preferências de ${this.nome.charAt(0).toLocaleUpperCase()+this.nome.slice(1)}: ${generosSelect.map(gen => gen.toLocaleLowerCase().charAt(0).toUpperCase() + gen.toLocaleLowerCase().slice(1))}`);
+                            console.log(`Preferências de ${nomeMaiusc(this.nome)}: ${primeiraMaiusc(generosSelect)}`);
                             break;
                         case "0":
                             this.genero = generosSelect;
