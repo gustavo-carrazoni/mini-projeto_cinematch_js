@@ -38,3 +38,13 @@ Mini-Projeto desenvolvido como trabalho avaliativo do Módulo I no curso de Dese
 
 Autoria: Gustavo Salgado Carrazoni
 Data: 10 de Agosto de 2026.
+
+LINKS ÚTEIS:
+Vídeo Demonstrativo:
+https://drive.google.com/drive/folders/1F3jVXZ2VUo22Jwcz-EQZJ5G_PnGyy_Pe?usp=sharing
+
+Repositório GitHub:
+https://github.com/gustavo-carrazoni/mini-projeto_cinematch_js
+
+Quadro Desenvolv. do Projeto - Trello:
+https://trello.com/b/RtpsMa7d/mini-projeto-cinematch-js
